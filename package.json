@@ -1,0 +1,13 @@
+{
+  "name": "local-trpg-platform", "version": "0.1.0", "private": true, "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n host,desktop \"npm:dev:host\" \"npm:dev:desktop\"",
+    "dev:host": "tsx watch apps/host-server/src/index.ts",
+    "dev:desktop": "vite --config apps/desktop/vite.config.ts",
+    "build": "tsc --noEmit && vite build --config apps/desktop/vite.config.ts",
+    "test": "vitest run",
+    "tauri": "tauri"
+  },
+  "dependencies": { "socket.io": "4.8.1", "socket.io-client": "4.8.1", "vue": "3.5.13" },
+  "devDependencies": { "@tauri-apps/cli": "2.2.7", "@types/node": "22.13.4", "@vitejs/plugin-vue": "5.2.1", "concurrently": "9.1.2", "tsx": "4.19.3", "typescript": "5.7.3", "vite": "6.1.0", "vitest": "3.0.5" }
+}
