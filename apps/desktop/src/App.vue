@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import { io } from 'socket.io-client';
 const status = ref('正在检查');
 const detail = ref('正在连接本地主机服务…');
@@ -13,7 +13,16 @@ async function check() {
     status.value = '服务运行中'; detail.value = `本地主机服务 · v${result.version}`;
   } catch { status.value = '服务未连接'; detail.value = '请先启动主机服务，再重新检查。'; }
 }
-onMounted(() => { check(); const socket = io('http://127.0.0.1:3000', { reconnection: false }); socket.on('system:hello', () => { detail.value = '本地主机服务 · 实时通信已连接'; }); });
+let retry: ReturnType<typeof setInterval> | undefined;
+const socket = io('http://127.0.0.1:3000', { autoConnect: false });
+onMounted(() => {
+  check();
+  let attempts = 0;
+  retry = setInterval(() => { if (status.value === '服务运行中' || ++attempts > 10) { clearInterval(retry); return; } check(); }, 1000);
+  socket.connect();
+  socket.on('system:hello', () => { status.value = '服务运行中'; detail.value = '本地主机服务 · 实时通信已连接'; });
+});
+onUnmounted(() => { clearInterval(retry); socket.disconnect(); });
 </script>
 <template>
   <div class="shell"><aside><div class="brand"><span class="mark">✦</span><div>烛光<small>LOCAL TRPG</small></div></div><div class="side-label">旅程</div><div class="nav active">◈ <span>开始</span></div><div class="nav muted">▤ <span>世界管理</span><em>即将推出</em></div><div class="nav muted">◎ <span>AI 设置</span><em>即将推出</em></div><div class="side-bottom">为每一次相聚，<br>留一盏灯。</div></aside>

@@ -12,7 +12,10 @@ export function createHostServer() {
     res.writeHead(404, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ error: 'not_found' }));
   });
-  const io = new Server(http, { cors: { origin: ['http://localhost:1420', 'http://127.0.0.1:1420'] } });
-  io.on('connection', socket => { socket.emit('system:hello', { service: 'trpg-host' }); });
+  const io = new Server(http, { cors: { origin: ['http://localhost:1420', 'http://127.0.0.1:1420', 'tauri://localhost', 'http://tauri.localhost', 'https://tauri.localhost'] } });
+  io.on('connection', socket => {
+    socket.emit('system:hello', { service: 'trpg-host' });
+    socket.on('system:ping', (ack: unknown) => { if (typeof ack === 'function') ack({ service: 'trpg-host', status: 'ok' }); });
+  });
   return { http, io };
 }
