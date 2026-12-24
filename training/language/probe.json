@@ -1,0 +1,31 @@
+{
+  "notice": "开发者手写的探索性探针，不是独立人工标注测试集；与模型和示例出自同一开发过程。",
+  "examples": [
+    {"text":"查验那枚戒指的刻痕", "intent":"INVESTIGATE"},
+    {"text":"翻看桌上的账册", "intent":"INVESTIGATE"},
+    {"text":"摸索石碑背面", "intent":"INVESTIGATE"},
+    {"text":"搜一搜那堆杂物", "intent":"INVESTIGATE"},
+    {"text":"沿楼梯上楼", "intent":"MOVE"},
+    {"text":"我往码头走", "intent":"MOVE"},
+    {"text":"往山洞里面走", "intent":"MOVE"},
+    {"text":"从后门出去", "intent":"MOVE"},
+    {"text":"问祭司昨晚有谁来过", "intent":"QUESTION"},
+    {"text":"向商人打听船只的去向", "intent":"QUESTION"},
+    {"text":"问问厨师听到了什么", "intent":"QUESTION"},
+    {"text":"找村长询问失踪的人", "intent":"QUESTION"},
+    {"text":"跟船员聊聊近况", "intent":"TALK"},
+    {"text":"我跟学者攀谈", "intent":"TALK"},
+    {"text":"和守门人聊几句", "intent":"TALK"},
+    {"text":"与同伴谈谈", "intent":"TALK"},
+    {"text":"观察走廊尽头", "intent":"OBSERVE"},
+    {"text":"扫视周围的墙壁", "intent":"OBSERVE"},
+    {"text":"远远地观察人群", "intent":"OBSERVE"},
+    {"text":"留意四周的响动", "intent":"OBSERVE"},
+    {"text":"不用检查门锁", "intent":"UNKNOWN"},
+    {"text":"检查柜子再攻击守卫", "intent":"UNKNOWN"},
+    {"text":"要是打开门会发生什么", "intent":"UNKNOWN"},
+    {"text":"他刚才和老板聊过", "intent":"UNKNOWN"},
+    {"text":"今天上海气温多少", "intent":"UNKNOWN"},
+    {"text":"写一个脚本统计日志中的错误", "intent":"UNKNOWN"}
+  ]
+}

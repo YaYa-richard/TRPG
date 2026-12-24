@@ -18,6 +18,30 @@ jobs:
       - run: npm test
       - run: npm run tauri -- build
         working-directory: apps/desktop
+      - name: Test desktop host status
+        run: cargo test --release --features tauri/custom-protocol --locked
+        working-directory: apps/desktop/src-tauri
+      - name: Smoke test packaged host
+        shell: pwsh
+        run: |
+          $env:TRPG_PORT = "3199"
+          $env:TRPG_DATABASE_PATH = Join-Path $env:RUNNER_TEMP "trpg-smoke.sqlite"
+          $exe = Get-ChildItem apps/desktop/src-tauri/binaries/trpg-host-*.exe | Select-Object -First 1
+          if (-not $exe) { throw "Packaged host not found" }
+          $hostProcess = Start-Process $exe.FullName -PassThru
+          try {
+            $healthy = $false
+            for ($i = 0; $i -lt 30; $i++) {
+              if ($hostProcess.HasExited) { throw "Host exited during startup" }
+              try {
+                $result = Invoke-RestMethod http://127.0.0.1:3199/health -TimeoutSec 1
+                if ($result.status -eq "ok" -and $result.service -eq "trpg-host") { $healthy = $true; break }
+              } catch { Start-Sleep -Milliseconds 500 }
+            }
+            if (-not $healthy) { throw "Host health check failed" }
+          } finally {
+            if (-not $hostProcess.HasExited) { Stop-Process -Id $hostProcess.Id -Force }
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: trpg-windows-installers

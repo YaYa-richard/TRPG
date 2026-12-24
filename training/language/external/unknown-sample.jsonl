@@ -1,0 +1,12 @@
+{"text": "帮我查一下西安未来2天的天气", "intent": "UNKNOWN", "source_intent": "weather.query", "source_id": 1474}
+{"text": "成都明天会下雨吗？", "intent": "UNKNOWN", "source_intent": "weather.query", "source_id": 2015}
+{"text": "成都这周末适合出门吗？", "intent": "UNKNOWN", "source_intent": "weather.query", "source_id": 171}
+{"text": "帮我查一下西安未来5天的天气", "intent": "UNKNOWN", "source_intent": "weather.query", "source_id": 1875}
+{"text": "写一段Python代码实现：解析日志并过滤出ERROR行", "intent": "UNKNOWN", "source_intent": "code.write", "source_id": 24380}
+{"text": "生成一个可运行的示例：解析日志并过滤出ERROR行", "intent": "UNKNOWN", "source_intent": "code.write", "source_id": 20675}
+{"text": "用JavaScript写个小工具：把一个目录打包成zip并输出进度", "intent": "UNKNOWN", "source_intent": "code.write", "source_id": 24626}
+{"text": "写一段JavaScript代码实现：写一个HTTP请求并把结果保存到文件", "intent": "UNKNOWN", "source_intent": "code.write", "source_id": 24148}
+{"text": "帮我排查一下错误：panic: runtime error: index out of range", "intent": "UNKNOWN", "source_intent": "code.debug", "source_id": 30115}
+{"text": "代码跑不起来，日志是：Permission denied: /var/log/app.log", "intent": "UNKNOWN", "source_intent": "code.debug", "source_id": 27842}
+{"text": "代码跑不起来，日志是：panic: runtime error: index out of range", "intent": "UNKNOWN", "source_intent": "code.debug", "source_id": 25420}
+{"text": "代码跑不起来，日志是：TypeError: Cannot read properties of undefined (reading 'foo')", "intent": "UNKNOWN", "source_intent": "code.debug", "source_id": 27860}

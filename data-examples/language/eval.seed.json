@@ -1,0 +1,22 @@
+{
+  "description": "手工编写的起步样例，仅用于验证评测流程，不代表真实表现，也不可作为训练集。",
+  "entities": [
+    { "id": "chest", "name": "木箱", "aliases": ["箱子"] },
+    { "id": "butler", "name": "管家" },
+    { "id": "hall", "name": "大厅" }
+  ],
+  "examples": [
+    { "text": "我打算检查一下这个箱子", "intent": "INVESTIGATE", "targetId": "chest" },
+    { "text": "看看箱子", "intent": "INVESTIGATE", "targetId": "chest" },
+    { "text": "搜查木箱", "intent": "INVESTIGATE", "targetId": "chest" },
+    { "text": "去大厅", "intent": "MOVE", "targetId": "hall" },
+    { "text": "向管家打听情况", "intent": "QUESTION", "targetId": "butler" },
+    { "text": "我想跟管家说说话", "intent": "TALK", "targetId": "butler" },
+    { "text": "观察箱子", "intent": "OBSERVE", "targetId": "chest" },
+    { "text": "别检查箱子", "intent": "UNKNOWN" },
+    { "text": "我刚才检查箱子", "intent": "UNKNOWN" },
+    { "text": "假如去大厅会怎么样", "intent": "UNKNOWN" },
+    { "text": "检查箱子然后问管家", "intent": "UNKNOWN" },
+    { "text": "看看那边", "intent": "UNKNOWN" }
+  ]
+}

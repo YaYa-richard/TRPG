@@ -6,3 +6,7 @@ data/
 .env
 apps/desktop/src-tauri/binaries/
 apps/desktop/src-tauri/gen/
+models/experiments/
+training/language/.venv/
+__pycache__/
+*.pyc

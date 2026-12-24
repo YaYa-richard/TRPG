@@ -1,0 +1,266 @@
+{
+  "note": "探索试验：探针手写、非独立真实测试集；平衡模型是在查看前两组结果后追加，训练集大小和训练步数不同，不能归因或评估真实泛化。",
+  "training": [
+    {
+      "model": "models/experiments/intent-demo-10",
+      "epochs": 10,
+      "train_count": 72,
+      "validation_count": 12,
+      "validation_correct": 9,
+      "class_balanced": false,
+      "extra_unknown_count": 0
+    },
+    {
+      "model": "models/experiments/intent-external-10",
+      "epochs": 10,
+      "train_count": 84,
+      "validation_count": 12,
+      "validation_correct": 4,
+      "class_balanced": false,
+      "extra_unknown_count": 12
+    },
+    {
+      "model": "models/experiments/intent-balanced-10",
+      "epochs": 10,
+      "train_count": 84,
+      "validation_count": 12,
+      "validation_correct": 7,
+      "class_balanced": true,
+      "extra_unknown_count": 12
+    }
+  ],
+  "probe": [
+    {
+      "model": "models/experiments/intent-demo-10",
+      "notice": "开发者手写的探索性探针，不是独立人工标注测试集；与模型和示例出自同一开发过程。",
+      "total": 26,
+      "correct": 21,
+      "unknown_false_accepts": 4,
+      "confusion": {
+        "INVESTIGATE": {
+          "INVESTIGATE": 4
+        },
+        "MOVE": {
+          "MOVE": 4
+        },
+        "OBSERVE": {
+          "OBSERVE": 3,
+          "INVESTIGATE": 1
+        },
+        "QUESTION": {
+          "QUESTION": 4
+        },
+        "TALK": {
+          "TALK": 4
+        },
+        "UNKNOWN": {
+          "INVESTIGATE": 2,
+          "UNKNOWN": 2,
+          "TALK": 1,
+          "OBSERVE": 1
+        }
+      },
+      "mistakes": [
+        {
+          "text": "扫视周围的墙壁",
+          "expected": "OBSERVE",
+          "predicted": "INVESTIGATE"
+        },
+        {
+          "text": "不用检查门锁",
+          "expected": "UNKNOWN",
+          "predicted": "INVESTIGATE"
+        },
+        {
+          "text": "检查柜子再攻击守卫",
+          "expected": "UNKNOWN",
+          "predicted": "INVESTIGATE"
+        },
+        {
+          "text": "他刚才和老板聊过",
+          "expected": "UNKNOWN",
+          "predicted": "TALK"
+        },
+        {
+          "text": "写一个脚本统计日志中的错误",
+          "expected": "UNKNOWN",
+          "predicted": "OBSERVE"
+        }
+      ]
+    },
+    {
+      "model": "models/experiments/intent-external-10",
+      "notice": "开发者手写的探索性探针，不是独立人工标注测试集；与模型和示例出自同一开发过程。",
+      "total": 26,
+      "correct": 11,
+      "unknown_false_accepts": 1,
+      "confusion": {
+        "INVESTIGATE": {
+          "UNKNOWN": 3,
+          "INVESTIGATE": 1
+        },
+        "MOVE": {
+          "MOVE": 1,
+          "UNKNOWN": 3
+        },
+        "OBSERVE": {
+          "OBSERVE": 1,
+          "UNKNOWN": 3
+        },
+        "QUESTION": {
+          "UNKNOWN": 3,
+          "QUESTION": 1
+        },
+        "TALK": {
+          "TALK": 2,
+          "UNKNOWN": 2
+        },
+        "UNKNOWN": {
+          "UNKNOWN": 5,
+          "INVESTIGATE": 1
+        }
+      },
+      "mistakes": [
+        {
+          "text": "查验那枚戒指的刻痕",
+          "expected": "INVESTIGATE",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "text": "翻看桌上的账册",
+          "expected": "INVESTIGATE",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "text": "搜一搜那堆杂物",
+          "expected": "INVESTIGATE",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "text": "我往码头走",
+          "expected": "MOVE",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "text": "往山洞里面走",
+          "expected": "MOVE",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "text": "从后门出去",
+          "expected": "MOVE",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "text": "问祭司昨晚有谁来过",
+          "expected": "QUESTION",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "text": "向商人打听船只的去向",
+          "expected": "QUESTION",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "text": "找村长询问失踪的人",
+          "expected": "QUESTION",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "text": "我跟学者攀谈",
+          "expected": "TALK",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "text": "和守门人聊几句",
+          "expected": "TALK",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "text": "扫视周围的墙壁",
+          "expected": "OBSERVE",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "text": "远远地观察人群",
+          "expected": "OBSERVE",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "text": "留意四周的响动",
+          "expected": "OBSERVE",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "text": "检查柜子再攻击守卫",
+          "expected": "UNKNOWN",
+          "predicted": "INVESTIGATE"
+        }
+      ]
+    },
+    {
+      "model": "models/experiments/intent-balanced-10",
+      "notice": "开发者手写的探索性探针，不是独立人工标注测试集；与模型和示例出自同一开发过程。",
+      "total": 26,
+      "correct": 20,
+      "unknown_false_accepts": 3,
+      "confusion": {
+        "INVESTIGATE": {
+          "INVESTIGATE": 3,
+          "MOVE": 1
+        },
+        "MOVE": {
+          "MOVE": 4
+        },
+        "OBSERVE": {
+          "OBSERVE": 3,
+          "INVESTIGATE": 1
+        },
+        "QUESTION": {
+          "QUESTION": 3,
+          "TALK": 1
+        },
+        "TALK": {
+          "TALK": 4
+        },
+        "UNKNOWN": {
+          "INVESTIGATE": 2,
+          "UNKNOWN": 3,
+          "TALK": 1
+        }
+      },
+      "mistakes": [
+        {
+          "text": "翻看桌上的账册",
+          "expected": "INVESTIGATE",
+          "predicted": "MOVE"
+        },
+        {
+          "text": "向商人打听船只的去向",
+          "expected": "QUESTION",
+          "predicted": "TALK"
+        },
+        {
+          "text": "扫视周围的墙壁",
+          "expected": "OBSERVE",
+          "predicted": "INVESTIGATE"
+        },
+        {
+          "text": "不用检查门锁",
+          "expected": "UNKNOWN",
+          "predicted": "INVESTIGATE"
+        },
+        {
+          "text": "检查柜子再攻击守卫",
+          "expected": "UNKNOWN",
+          "predicted": "INVESTIGATE"
+        },
+        {
+          "text": "他刚才和老板聊过",
+          "expected": "UNKNOWN",
+          "predicted": "TALK"
+        }
+      ]
+    }
+  ]
+}
